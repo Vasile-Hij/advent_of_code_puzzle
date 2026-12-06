@@ -55,6 +55,12 @@
       "sample_b": 193050,
       "input_a": 65837772,
       "input_b": 49776384
+    },
+    "2": {
+      "sample_a": 53,
+      "sample_b": 283,
+      "input_a": 3883,
+      "input_b": 6367
     }
   }
 }
