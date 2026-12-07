@@ -1,4 +1,5 @@
 from itertools import combinations
+
 from utils import SolverBase
 
 title = "--- Day 3: Foggy Forest ---"
@@ -10,20 +11,27 @@ class PuzzleSolver(SolverBase):
         return cls.matrix_2d(grid=puzzle_input, skip=".")
 
     @classmethod
-    def part_a(cls, puzzle_input):
-        trees = cls.helper(puzzle_input)
-        top_down = sorted(trees, key=lambda tree: (tree[0], tree[1]))
+    def count_squares(cls, trees, lined_up_only):
+        found = 0
 
-        counter = 0
-        for (left_col, left_row), (right_col, right_row) in combinations(top_down, 2):
-            if left_row == right_row:
-                side = right_col - left_col
-                counter += (left_col, left_row + side) in trees and (
-                    right_col,
-                    right_row + side,
+        for (left_col, left_row), (right_col, right_row) in combinations(trees, 2):
+            step_col, step_row = right_col - left_col, right_row - left_row
+            if lined_up_only and step_col and step_row:
+                continue
+            for turn in (1, -1):
+                found += (
+                    left_col - turn * step_row,
+                    left_row + turn * step_col,
+                ) in trees and (
+                    right_col - turn * step_row,
+                    right_row + turn * step_col,
                 ) in trees
-        return counter
+        return found // 4
+
+    @classmethod
+    def part_a(cls, puzzle_input):
+        return cls.count_squares(cls.helper(puzzle_input), lined_up_only=True)
 
     @classmethod
     def part_b(cls, puzzle_input):
-        return
+        return cls.count_squares(cls.helper(puzzle_input), lined_up_only=False)

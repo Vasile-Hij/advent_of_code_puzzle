@@ -61,6 +61,12 @@
       "sample_b": 283,
       "input_a": 3883,
       "input_b": 6367
+    },
+    "3": {
+      "sample_a": 1,
+      "sample_b": 5,
+      "input_a": 288,
+      "input_b": 1164
     }
   }
 }
