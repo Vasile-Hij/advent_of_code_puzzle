@@ -27,12 +27,7 @@ class PuzzleSolver:
 
     @classmethod
     def part_a(cls, puzzle_input):
-        lines = puzzle_input
-
-        counter = 0
-        for line in lines:
-            counter += cls.calculate(line)
-        return counter
+        return sum(cls.calculate(line) for line in puzzle_input)
 
     @classmethod
     def part_b(cls, puzzle_input):
