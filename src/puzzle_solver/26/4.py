@@ -16,14 +16,11 @@ class PuzzleSolver:
 
     @classmethod
     def find_string(cls, line):
-        length = len(line)
-        elements = {(index, elem) for index, elem in enumerate(line) if elem != "?"}
-        return elements, length
+        return {(index, elem) for index, elem in enumerate(line) if elem != "?"}
 
     @classmethod
     def calculate(cls, line):
-        elements, length = cls.find_string(line)
-        return cls.calculate_cheapest_barcode(elements, length)
+        return cls.calculate_cheapest_barcode(cls.find_string(line), len(line))
 
     @classmethod
     def part_a(cls, puzzle_input):
